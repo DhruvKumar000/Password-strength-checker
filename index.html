@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+</head>
+<body>
+    <h2>Password Strength Checker</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <p id="result"></p>
+
+<script>
+const pass = document.getElementById("password");
+const result = document.getElementById("result");
+
+pass.addEventListener("input", () => {
+    let p = pass.value;
+    let s = 0;
+    if (p.length >= 8) s++;
+    if (/[0-9]/.test(p)) s++;
+    if (/[!@#$%^&*(),.?":{}|<>]/.test(p)) s++;
+    if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++;
+
+    if (s <= 1) { result.innerHTML = "Weak"; result.style.color = "red"; }
+    else if (s <= 3) { result.innerHTML = "Medium"; result.style.color = "orange"; }
+    else { result.innerHTML = "Strong"; result.style.color = "green"; }
+});
+</script>
+</body>
+</html>
